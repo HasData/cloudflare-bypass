@@ -4,8 +4,8 @@ const stealth = require('puppeteer-extra-plugin-stealth')();
 chromium.use(stealth);
 
 const PROXIES = [
-  'http://username:password@proxy1.example.com:8000',
-  'http://username:password@proxy2.example.com:8000',
+  { server: 'http://proxy1.example.com:8000', username: 'username', password: 'password' },
+  { server: 'http://proxy2.example.com:8000', username: 'username', password: 'password' },
 ];
 
 const USER_AGENTS = [
@@ -31,7 +31,7 @@ async function humanLikeInteraction(page) {
   const userAgent = USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)];
 
   const browser = await chromium.launch({
-    proxy: { server: proxy },
+    proxy,
     headless: true,
   });
 

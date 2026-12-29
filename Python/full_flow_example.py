@@ -4,8 +4,8 @@ from playwright.async_api import async_playwright
 from playwright_stealth import Stealth
 
 PROXIES = [
-    "http://username:password@proxy1.example.com:8000",
-    "http://username:password@proxy2.example.com:8000",
+    {"server": "http://proxy1.example.com:8000", "username": "username", "password": "password"},
+    {"server": "http://proxy2.example.com:8000", "username": "username", "password": "password"},
 ]
 
 USER_AGENTS = [
@@ -26,7 +26,7 @@ async def main():
     user_agent = random.choice(USER_AGENTS)
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(proxy={"server": proxy}, headless=True)
+        browser = await p.chromium.launch(proxy=proxy, headless=True)
         context = await browser.new_context(user_agent=user_agent)
         page = await context.new_page()
         await Stealth().apply_stealth_async(page)  # apply stealth

@@ -151,7 +151,7 @@ All combined: stealth, headers, proxies, behavior — in one script.
 
 | Parameter     | Description                                       | Example                                          |
 | ------------- | ------------------------------------------------- | ------------------------------------------------ |
-| `proxy`       | Proxy server URL with auth                        | `'http://user:pass@proxy.example:8000'`          |
+| `proxy`       | Proxy server, login and password                  | `{server: 'http://proxy.example:8000', username: 'user', password: 'pass'}` |
 | `user_agent`  | Browser user agent string                         | `'Mozilla/5.0 (Windows NT 10.0; Win64; x64)...'` |
 | `target_url`  | URL to navigate and scrape                        | `'https://example.com'`                          |
 | `headless`    | Whether to run browser in headless mode           | `True` (Python) / `true` (Node.js)               |

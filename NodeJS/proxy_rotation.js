@@ -1,17 +1,15 @@
 const { chromium } = require('playwright');
 
 const proxies = [
-  'http://user:pass@proxy1.example.com:8000',
-  'http://user:pass@proxy2.example.com:8000',
-  'http://user:pass@proxy3.example.com:8000'
+  { server: 'http://proxy1.example.com:8000', username: 'user', password: 'pass' },
+  { server: 'http://proxy2.example.com:8000', username: 'user', password: 'pass' },
+  { server: 'http://proxy3.example.com:8000', username: 'user', password: 'pass' }
 ];
 
 const proxy = proxies[Math.floor(Math.random() * proxies.length)];
 
 (async () => {
-  const browser = await chromium.launch({
-    proxy: { server: proxy }
-  });
+  const browser = await chromium.launch({ proxy });
 
   const context = await browser.newContext();
   const page = await context.newPage();
