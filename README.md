@@ -153,6 +153,8 @@ All combined: stealth, headers, proxies, behavior — in one script.
 | `delay_range` | Range (seconds) for random delays between actions | `0.5 to 2 seconds`                               |
 
 
+These examples come from the HasData team. HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=cloudflare-1020&utm_content=cloudflare-bypass-readme-link) under one key.
+
 ## Disclaimer
 
 These examples are for **educational purposes** only. Learn more about [the legality of web scraping](https://hasdata.com/blog/is-web-scraping-legal?utm_source=github&utm_medium=syndication&utm_campaign=cloudflare-1020&utm_content=cloudflare-bypass-readme).
