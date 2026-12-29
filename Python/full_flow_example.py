@@ -1,7 +1,7 @@
 import asyncio
 import random
 from playwright.async_api import async_playwright
-from playwright_stealth import stealth_async
+from playwright_stealth import Stealth
 
 PROXIES = [
     "http://username:password@proxy1.example.com:8000",
@@ -29,7 +29,7 @@ async def main():
         browser = await p.chromium.launch(proxy={"server": proxy}, headless=True)
         context = await browser.new_context(user_agent=user_agent)
         page = await context.new_page()
-        await stealth_async(page)  # apply stealth
+        await Stealth().apply_stealth_async(page)  # apply stealth
 
         await page.goto("https://example.com")
         await human_like_interaction(page)

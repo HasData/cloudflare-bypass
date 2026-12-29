@@ -1,11 +1,11 @@
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
-![Node.js](https://img.shields.io/badge/node.js-18+-green)
+![Node.js](https://img.shields.io/badge/node.js-20+-green)
 
 
 # Cloudflare 1020 Bypass Examples (Python & Node.js)
 [![HasData_bannner](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=cloudflare-1020&utm_content=cloudflare-bypass-readme)
 
-This repo contains working examples of bypassing **Cloudflare 1020** errors using **Playwright + Stealth** with **residential proxies**, **rotating headers**, and **basic anti-bot evasion tricks**. Works in **Node.js** and **Python**.
+This repo contains examples of bypassing **Cloudflare 1020** errors using **Playwright + Stealth** with **residential proxies**, **rotating headers**, and **basic anti-bot evasion tricks**. Works in **Node.js** and **Python**.
 
 ## Table of Contents
 
@@ -21,44 +21,47 @@ This repo contains working examples of bypassing **Cloudflare 1020** errors usin
 
 ## Requirements
 
-**Python 3.10+** or **Node.js 18+**
+**Python 3.10+** or **Node.js 20+**
 
 ### Python Setup
 
-Required packages:
+Required packages, pinned in `requirements.txt`:
 
-- `requests`
-- `playwright`
-- `playwright-stealth`
+- `playwright` 1.66.1
+- `playwright-stealth` 2.0.3
 
 Install:
 
 ```bash
-pip install playwright
-playwright install
-pip install playwright-stealth
+pip install -r requirements.txt
+playwright install chromium
 ```
+
+`playwright-stealth` 2.x has no `stealth_sync` or `stealth_async`. The scripts call `Stealth().apply_stealth_sync(page)` and `await Stealth().apply_stealth_async(page)` instead.
 
 ### Node.js Setup
 
-Required packages:
+Required packages, pinned in `package.json`:
 
-- `playwright`
-- `playwright-extra`
-- `playwright-extra-plugin-stealth`
+- `playwright` 1.66.1
+- `playwright-extra` 4.3.6
+- `puppeteer-extra-plugin-stealth` 2.11.2
 
 Install:
 
 ```bash
-npm install playwright playwright-extra playwright-extra-plugin-stealth
+npm install
+npx playwright install chromium
 ```
+
+The stealth plugin for `playwright-extra` comes from `puppeteer-extra-plugin-stealth`. The npm package `playwright-extra-plugin-stealth` is an empty placeholder that throws an error on import.
 
 ## Project Structure
 
 ```
-cf1020-bypass-examples/
+cloudflare-bypass/
 │
-├── python/
+├── Python/
 │   ├── basic_playwright.py
 │   ├── stealth_playwright.py
 │   ├── proxy_rotation.py
@@ -66,7 +69,7 @@ cf1020-bypass-examples/
 │   ├── human_behavior.py
 │   ├── full_flow_example.py
 │
-├── nodejs/
+├── NodeJS/
 │   ├── basic_playwright.js
 │   ├── stealth_playwright.js
 │   ├── proxy_rotation.js
@@ -74,10 +77,12 @@ cf1020-bypass-examples/
 │   ├── human_behavior.js
 │   ├── full_flow_example.js
 │
+├── requirements.txt
+├── package.json
 └── README.md
 ```
 
-Each script shows a different tactic for avoiding Cloudflare 1020. No frameworks, no noise — just straight working examples.
+Each script shows one tactic for avoiding Cloudflare 1020, and the full flow example combines them. Run a script from the repo root, for example `python Python/stealth_playwright.py` or `node NodeJS/stealth_playwright.js`. In December 2026 all 12 scripts ran without errors on these pinned versions.
 
 ## Bypass Examples
 

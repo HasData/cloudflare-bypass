@@ -1,0 +1,2 @@
+playwright==1.66.1
+playwright-stealth==2.0.3

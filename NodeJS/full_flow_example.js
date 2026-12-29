@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-extra');
-const stealth = require('playwright-extra-plugin-stealth');
+const stealth = require('puppeteer-extra-plugin-stealth')();
 
-chromium.use(stealth());
+chromium.use(stealth);
 
 const PROXIES = [
   'http://username:password@proxy1.example.com:8000',

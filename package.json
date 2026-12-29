@@ -1,0 +1,10 @@
+{
+  "name": "cloudflare-bypass-examples",
+  "private": true,
+  "description": "Node.js examples for Cloudflare 1020 with Playwright",
+  "dependencies": {
+    "playwright": "1.66.1",
+    "playwright-extra": "4.3.6",
+    "puppeteer-extra-plugin-stealth": "2.11.2"
+  }
+}

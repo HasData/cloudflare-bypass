@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-extra');
-const Stealth = require('playwright-extra-plugin-stealth');
-chromium.use(Stealth());
+const stealth = require('puppeteer-extra-plugin-stealth')();
+chromium.use(stealth);
 
 function sleep(ms) {
   return new Promise(r => setTimeout(r, ms));
