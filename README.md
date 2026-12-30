@@ -84,78 +84,76 @@ cloudflare-bypass/
 
 Each script shows one tactic for avoiding Cloudflare 1020, and the full flow example combines them. Run a script from the repo root, for example `python Python/stealth_playwright.py` or `node NodeJS/stealth_playwright.js`. In December 2026 all 12 scripts ran without errors on these pinned versions.
 
+`proxy_rotation` and `full_flow_example` ship with placeholder proxies (`proxy1.example.com`). Replace the `proxies` / `PROXIES` list with your own proxies before running them, or they fail to connect.
+
+The tables below name the values to change in each script. They are set directly in the code, there are no command-line options.
+
 ## Bypass Examples
 
 
 ### Playwright Basic
 
 Basic page load using vanilla Playwright (likely to trigger CAPTCHA or 1020).
-| Parameter     | Description            | Example                 |
-| ------------- | ---------------------- | ----------------------- |
-| `url`         | Target URL to load     | `'https://example.com'` |
-| `timeout`     | Maximum wait time (ms) | `60000`                 |
-| `output_file` | File to save page HTML | `'page.html'`           |
+| In the code                               | Description            | Value in the script     |
+| ----------------------------------------- | ---------------------- | ----------------------- |
+| `url`                                     | Target URL to load     | `'https://example.com'` |
+| `timeout` in `page.goto()`                | Maximum wait time (ms) | `60000`                 |
+| file name in `open()` / `writeFileSync()` | File to save page HTML | `'page.html'`           |
 
 
 ### Playwright + Stealth
 
 Hide `webdriver` flag, spoof plugins, patch headless indicators.
 
-| Parameter    | Description                  | Example                 |
-| ------------ | ---------------------------- | ----------------------- |
-| `target_url` | URL to visit and scrape      | `'https://example.com'` |
-| `headless`   | Run browser in headless mode | `True`                  |
-| `timeout`    | Maximum wait time (ms)       | `60000`                 |
+| In the code                | Description                  | Value in the script     |
+| -------------------------- | ---------------------------- | ----------------------- |
+| URL in `page.goto()`       | URL to visit and scrape      | `'https://example.com'` |
+| `headless` in `launch()`   | Run browser in headless mode | `True` / `true`         |
+| `timeout` in `page.goto()` | Maximum wait time (ms)       | `60000`                 |
 
 
 ### Residential Proxy Rotation
 
 Add a pool of rotating residential proxies for better IP reputation.
 
-| Parameter       | Description                                   | Example                                 |
-| --------------- | --------------------------------------------- | --------------------------------------- |
-| `target_url`    | URL to visit with rotating headers            | `'https://example.com'`                 |
-| `user_agents`   | List of User-Agent strings to rotate          | `['Mozilla/5.0...', 'Chrome/91.0...']`  |
-| `extra_headers` | Additional HTTP headers to include (optional) | `{'Accept-Language': 'en-US,en;q=0.9'}` |
-| `rotate_every`  | Number of requests before changing header     | `1` (rotate every request)              |
+| In the code          | Description                                                                         | Value in the script                                                                    |
+| -------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `proxies`            | Proxy pool (`server`, `username`, `password`), one entry picked at random per run   | `{"server": "http://proxy1.example.com:8000", "username": "user", "password": "pass"}` |
+| URL in `page.goto()` | Page that shows the exit IP                                                         | `'https://httpbin.org/ip'`                                                             |
 
 
 ### User-Agent + Header Spoofing
 
 Randomized headers and modern user agents for each session.
-| Parameter     | Description                              | Example                                 |
-| ------------- | ---------------------------------------- | --------------------------------------- |
-| `target_url`  | URL to visit with rotated headers        | `'https://example.com'`                 |
-| `user_agents` | List of User-Agent strings to rotate     | `["Mozilla/5.0...", "Safari/537.36"]`   |
-| `headers`     | Additional HTTP headers to include       | `{"Accept-Language": "en-US,en;q=0.9"}` |
-| `proxy`       | Proxy server address (optional)          | `'http://user:pass@proxy.com:8080'`     |
-| `timeout`     | Max time to wait for page load (seconds) | `30`                                    |
+| In the code                    | Description                                                                              | Value in the script                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `headers_list` / `headersList` | Header sets (User-Agent, Accept-Language, Accept-Encoding), one picked at random per run | `{"User-Agent": "Mozilla/5.0 ...", "Accept-Language": "en-US,en;q=0.9"}` |
+| URL in `page.goto()`           | Page that echoes the request headers                                                     | `'https://httpbin.org/headers'`                                          |
 
 
 ### Human-like Behavior
 
 Add mouse movement, scrolling, and timed delays.
-| Parameter                     | Description                 | Example                                      |
-| ----------------------------- | --------------------------- | -------------------------------------------- |
-| `page`                        | Playwright page object      | `page.goto('https://example.com')`           |
-| `sleep`                       | Pause execution for realism | `time.sleep(1.5)` / `await sleep(1500)` (ms) |
-| `mouse.move(x, y)`            | Move mouse cursor to (x, y) | `page.mouse.move(100, 100)`                  |
-| `mouse.click(x, y)`           | Click at coordinates (x, y) | `page.mouse.click(200, 300)`                 |
-| `keyboard.press(key)`         | Simulate keyboard key press | `page.keyboard.press('PageDown')`            |
-| `mouse.wheel(deltaX, deltaY)` | Scroll page by delta        | `page.mouse.wheel(0, 400)`                   |
+| In the code               | Description                     | Value in the script                                           |
+| ------------------------- | ------------------------------- | ------------------------------------------------------------- |
+| URL in `page.goto()`      | Page to interact with           | `'https://example.com'`                                       |
+| `mouse.move(x, y, steps)` | Five moves to random points     | `page.mouse.move(x, y, steps=random.randint(5, 25))`          |
+| `window.scrollBy()`       | Three scrolls down, one back up | `page.evaluate(...)` with `window.innerHeight * 0.8`          |
+| `mouse.click(x, y)`       | One click at a random point     | `page.mouse.click(bx, by)`                                    |
+| sleeps between actions    | Random pauses for realism       | `asyncio.sleep(random.uniform(0.2, 0.6))` / `await sleep(ms)` |
 
 
 ### Full Flow Example
 
 All combined: stealth, headers, proxies, behavior — in one script.
 
-| Parameter     | Description                                       | Example                                          |
-| ------------- | ------------------------------------------------- | ------------------------------------------------ |
-| `proxy`       | Proxy server, login and password                  | `{server: 'http://proxy.example:8000', username: 'user', password: 'pass'}` |
-| `user_agent`  | Browser user agent string                         | `'Mozilla/5.0 (Windows NT 10.0; Win64; x64)...'` |
-| `target_url`  | URL to navigate and scrape                        | `'https://example.com'`                          |
-| `headless`    | Whether to run browser in headless mode           | `True` (Python) / `true` (Node.js)               |
-| `delay_range` | Range (seconds) for random delays between actions | `0.5 to 2 seconds`                               |
+| In the code                                                  | Description                                                      | Value in the script                                                                      |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `PROXIES`                                                    | Proxy pool with server, login and password, one picked at random | `{server: 'http://proxy1.example.com:8000', username: 'username', password: 'password'}` |
+| `USER_AGENTS`                                                | User agent strings, one picked at random                         | `'Mozilla/5.0 (Windows NT 10.0; Win64; x64)...'`                                         |
+| URL in `page.goto()`                                         | URL to navigate and scrape                                       | `'https://example.com'`                                                                  |
+| `headless` in `launch()`                                     | Whether to run browser in headless mode                          | `True` (Python) / `true` (Node.js)                                                       |
+| sleeps in `human_like_interaction` / `humanLikeInteraction`  | Random delays between actions                                    | 0.5 to 2 seconds                                                                         |
 
 
 These examples come from the HasData team. HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=cloudflare-1020&utm_content=cloudflare-bypass-readme-link) under one key.
@@ -169,5 +167,5 @@ These examples are for **educational purposes** only. Learn more about [the lega
 ## 📎 More Resources
 
 * [How to Bypass Cloudflare 1020](https://hasdata.com/blog/bypass-cloudflare-1020?utm_source=github&utm_medium=syndication&utm_campaign=cloudflare-1020&utm_content=cloudflare-bypass-readme)
-* [Join the community on Discord](https://discord.com/invite/kckPcEdGWs)
+* [Join the community on Discord](https://hasdata.com/join-discord)
 * [Star this repo if helpful ⭐](#)
